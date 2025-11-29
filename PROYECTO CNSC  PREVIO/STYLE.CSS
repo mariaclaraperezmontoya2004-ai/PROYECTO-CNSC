@@ -1,0 +1,1159 @@
+/* ======== ESTILO GENERAL ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background-color: #ffffff;     /* COLOR DEL FONDO PRINCIPAL */
+  color: #131212;                /* COLOR LAS LETRAS PRINCIPAL */
+  line-height: 1.6;
+}
+
+/* ======== CABECERAS ======== */
+header {
+    background-color: #0a4fa3;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+header nav {
+    display: flex;
+    gap: 15px; /* Espaciado entre enlaces */
+}
+
+header a {
+    padding: 8px 12px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #fff;
+    transition: color 0.3s ease;
+}
+
+header a:hover {
+    color: #f1f0f5;
+}
+
+
+/* ======== BARRA DE NAVEGACION ======== */
+.NAVEGACION {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 8%;
+}
+
+.NAVEGACION ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+.NAVEGACION a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+
+.NAVEGACION a:hover {
+  color: #eff0f1;
+  border-bottom: 2px solid #f3f5f7;
+}
+
+.NAVEGACION a.active {
+  color: #f4f5f7 !important;
+  border-bottom: 2px solid #fafbfc !important;
+}
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 25px;
+  background: white;
+  margin: 4px 0;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+/* ======== SECCIONES ======== */
+.section {
+  padding: 60px 10%;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
+}
+
+.section h1,
+.section h2,
+.section h3 {
+  color: #0a4fa3;
+  margin-bottom: 15px;
+}
+
+.section p {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+/* Estructura general */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* ======== DISEÑO ADAPTABLE A DIFERENTES PANTALLAS Y TAMAÑOS (RESPONSIVE DESIGN) ======== */
+/* Tablet */
+@media (max-width: 992px) {
+  .NAVEGACION ul {
+    gap: 15px;
+  }
+
+  .section {
+    padding: 50px 8%;
+  }
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+    cursor: pointer;
+  }
+
+  .NAVEGACION ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 8%;
+    width: 200px;
+    background-color: #0a4fa3;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    text-align: right;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .NAVEGACION ul.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .NAVEGACION li {
+    margin: 10px 0;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 480px) {
+  .section {
+    padding: 40px 6%;
+  }
+
+  h1, h2, h3 {
+    font-size: 1.3rem;
+  }
+
+  p {
+    font-size: 0.95rem;
+  }
+}
+/* ======== BOTÓN FLOTANTE DE WHATSAPP ======== */
+/* Botón flotante de WhatsApp */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #0a4fa3;
+    border-radius: 50%;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1000;
+    animation: bounce 3s infinite;
+}
+
+.whatsapp-float img {
+    width: 42px;
+    height: 42px;
+    filter: brightness(0) invert(1); /* Ícono blanco */
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Animación rebote */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-6px); }
+    60% { transform: translateY(-3px); }
+}
+
+/* Ajuste para móviles */
+@media (max-width: 480px) {
+    .whatsapp-float {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px;
+    }
+
+    .whatsapp-float img {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* ============================ ESTILO DE LAS DIFERENTES PAGINAS WEB QUE COMPONEN EL PROYECTO ========================================== */
+
+/* ======== ESTILO PAGINA DE INICIO ======== */
+
+/* Regla 1. Cntrola cómo se calculan las dimensiones de un elemento (ancho y alto) */
+
+*{
+    box-sizing: border-box;
+}
+
+/* Regla 2. Cuando el usuario hace clic en un enlace, el movimiento se anima, creando una transición visual agradable */
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* Fuentes del cuerpo y botones*/
+
+body{
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+}
+
+h1{ font-size: 3.5em;}
+h2{ font-size: 2.7em;}
+h3{ font-size: 2em;}
+p{ font-size: 1.25em;}
+ul{ list-style: none;}
+li{ font-size: 1.25em;}
+
+button{
+    font-size: 1.25em;
+    font-weight: bold;
+    padding: 10px 30px;
+    border-radius: 5px;
+    border: 2px solid rgba(0,0,0,0.3);
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    color: white;
+    background-color: rgb(28, 21, 229);
+}
+
+button:hover{
+    background-color: rgb(59, 14, 220);
+}
+
+
+/* ======SECCION 1 - Diseño Sección Principal============*/
+
+/* Sección Principal */
+#Principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 90vh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)
+    ),
+    url("img/imagen\ 1.webp") center/cover no-repeat;
+    color: #fff;
+    padding: 0 20px;
+}
+
+/* Título principal */
+#Principal h1 {
+    font-size: 4em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.2s ease-in-out;
+}
+
+/* Botón llamativo */
+#Principal button {
+    font-size: 1.5em;
+    padding: 15px 40px;
+    background-color: #2b08f5;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+#Principal button:hover {
+    background-color: #2f0fe4;
+    transform: scale(1.05);
+}
+
+/* Animaciones */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #Principal h1 {
+        font-size: 2.5em;
+    }
+    #Principal button {
+        font-size: 1.2em;
+        padding: 12px 30px;
+    }
+}
+
+/* ======SECCION 2 - Diseño Sección SOMOS MERIT============*/
+
+/* ===== SECCIÓN SOMOS MERIT ===== */
+#somos-merit .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: auto;
+    padding: 100px 20px;
+    gap: 40px;
+}
+
+/* Texto */
+#somos-merit .texto {
+    flex: 1;
+    max-width: 600px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+#somos-merit h2 {
+    font-size: 3em;
+    margin: 0;
+    color: #1c0cc5; /* Color acento */
+}
+
+#somos-merit p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    color: #0c0c0c;
+}
+
+/* Imagen */
+#somos-merit .img-container {
+    flex: 1;
+    height: 450px;
+    max-width: 500px;
+    border-radius: 15px;
+    background: url("img/imagen\ 2.jpeg") center/cover no-repeat;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ===== SECCIÓN 3. Diseño Sección SOBRE NOSOTROS ===== */
+
+#nosotros {
+    background: linear-gradient(135deg, #979ddd, #b5b0eb);
+    color: #1a0101;
+    text-align: center;
+    padding: 8  0px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+/* Título y texto */
+#nosotros h2 {
+    font-size: 3em;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+#nosotros > p {
+    font-size: 1.2em;
+    max-width: 800px;
+    line-height: 1.6;
+    margin: 0 auto 40px;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+/* Contenedor de cartas */
+.cartas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Carta */
+.carta {
+    width: 320px;
+    min-height: 420px;
+    padding: 40px 20px;
+    border-radius: 15px;
+    color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(240, 237, 237, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Overlay para oscurecer imagen y resaltar texto */
+.carta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1;
+    transition: background 0.3s ease;
+}
+
+.carta h3, .carta p, .carta button {
+    position: relative;
+    z-index: 2;
+}
+
+/* Hover dinámico */
+.carta:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+.carta:hover::before {
+    background: rgba(0,0,0,0.3);
+}
+
+/* Botón */
+.btn-info {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1em;
+    background: #6871f1;
+    color: #181616;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-info:hover {
+    background: #dfee0d;
+    transform: scale(1.05);
+}
+
+/* Imágenes para cada carta */
+.carta:first-child {
+    background-image: url("img/imagen\ 3.jpg");
+}
+
+.carta:nth-child(2) {
+    background-image: url("img/imagen\ 4.jpg");
+}
+
+.carta:nth-child(3) {
+    background-image: url("img/imagen\ 5.webp");
+}
+
+/* Animaciones */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #nosotros h2 {
+        font-size: 2.2em;
+    }
+    #nosotros > p {
+        font-size: 1em;
+    }
+    .carta {
+        width: 90%;
+        min-height: 350px;
+    }
+}
+
+/* ===== SECCIÓN 4. Diseño Sección caracteristicas ===== */
+
+/* Estilo general para centrar todo el contenido */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f9f9f9, #f1f1f3);
+    color: #0c0000;
+    text-align: left;
+}
+
+/* Contenedor del texto */
+.texto {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #d8d2f3;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.texto h5 {
+    font-size: 1.8rem;
+    color: #4305ec;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.texto ul {
+    list-style: none;
+    padding: 0;
+    font-size: 1.2rem;
+    line-height: 2rem;
+}
+
+.texto li {
+    margin: 10px 0;
+    color: #0c0000;
+    font-weight: 500;
+    position: relative;
+}
+
+
+
+/* Sección final */
+#final {
+    margin-top: 40px;
+    padding: 30px;
+    background: #afa3f0;
+    color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(241, 239, 239, 0.15);
+
+    /* Centrado con Flexbox */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+#final h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+#final button {
+    background: #f1f1f0;
+    color: #111010;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#final button:hover {
+    background: #fdd835;
+    transform: scale(1.05);
+}
+
+/* Animación */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    background-color: #0709a3; /* Azul */
+    color: #fff; /* Texto blanco */
+    text-align: center; /* Centrar el texto */
+    padding: 15px 0; /* Espaciado vertical */
+    font-size: 1rem;
+    font-weight: 500;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* ==================================================NOSOTROS =========================================== */
+#inicio {
+        background-image: linear-gradient(
+            rgba(255, 255, 255, 0.6),
+            rgba(255, 255, 255, 0.6)
+          ),
+          /* Degradado */ url("img/arbol.png");
+        position: relative; /* Imagen */
+
+        background-size: contain; /* Imagen completa sin recortes */
+        background-position: center;
+        background-repeat: no-repeat;
+        /*espacio interno entre el contenedor*/
+        padding: 40px;
+        min-height: 400px;
+      }
+
+      .imagen-derecha {
+        position: absolute;
+        bottom: 30px; /* Distancia desde la parte inferior */
+        right: 30px; /* Distancia desde la derecha */
+        width: 100px; /* Tamaño pequeño */
+        opacity: 0.7; /*ligeramente transparente*/
+      }
+      /* Contenedor de tarjetas */
+      .tarjetas-menu {
+        display: grid; /*organiza en forma de rejillas*/
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));/*No de columnas y tamaños min y max*/
+        gap: 25px; /*espacio entre las tarjetas*/
+        padding: 50px;
+        margin-top: 40px;
+        
+      }
+
+      /* Tarjetas */
+      .tarjeta {
+        display: block;
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 25px;
+        text-decoration: none; /*elimna el subrayado del enlace*/
+        color: #222;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /*sombra suave*/
+        border: 2px solid #171be7;
+        transition: 0.25s ease;
+      }
+
+      /* Efecto hover */
+      .tarjeta:hover {
+        transform: translateY(-8px); /*mueve la tarjeta ligeramente hacia arribe*/
+        border-color: #4e75c4;
+        box-shadow: 0 8px 20px rgba(230, 8, 8, 0.15);
+        color: #222;
+
+      }
+
+      /* Títulos */
+      h2 {
+        color: #1c0470;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+      .menu {/*estilo de botones*/
+        display: block;
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 15px;
+        text-decoration: none;
+        color: #222;
+        border: 2px  solid #003399;
+        transition: 0.25s ease;
+        background-color: #7493d1;
+  
+  
+      }
+      /* EFECTO HOVER */
+.menu:hover {
+  transform: translateY(-8px);
+  border-color: #cbd6eb;
+  box-shadow: 0 8px 20px rgba(230, 227, 227, 0.15);
+  background: linear-gradient(145deg, #ffffff, #f2f5ff);
+  }
+/* GRID PARA LOS BOTONES DENTRO DE LA TARJETA */
+.grid-botones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas  */
+  gap: 12px; /*espacio entre botones*/
+  margin-top: 15px;
+}
+
+/* Hace que solo haya dos botones en la segunda fila */
+.grid-botones button:nth-child(4),
+.grid-botones button:nth-child(5) {
+  grid-column: span 1; /* Mantiene 2 en la segunda fila */
+}
+
+/* Ajuste RESPONSIVO para pantallas pequeñas */
+@media (max-width: 600px) {
+  .grid-botones {
+    grid-template-columns: repeat(2, 1fr); /* En celular: 2 por fila */
+  }
+}
+.menu2{
+  padding: 15px;
+}
+button{
+  background-color: #003399;
+  color: white;
+}
+
+/* ================================================== CONVOCATORIAS =========================================== */
+
+.convocatoria {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.convocatoria img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.convocatoria img:hover {
+  transform: scale(1.05);
+}
+
+.convocatorias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.convocatoria-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.convocatoria-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.convocatoria-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.convocatoria-info {
+  padding: 25px;
+  text-align: center;
+}
+
+.convocatoria-info h2 {
+  color: #0a4fa3;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+.convocatoria-info p {
+  color: #666;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.btn-convocatoria {
+  display: inline-block;
+  background-color: #0a4fa3;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-convocatoria:hover {
+  background-color: #083a7a;
+  transform: scale(1.05);
+}
+
+/* Responsive para convocatorias */
+@media (max-width: 768px) {
+  .convocatoria-card {
+    margin: 20px 15px;
+  }
+  
+  .convocatoria-info h2 {
+    font-size: 1.3rem;
+  }
+  
+  .convocatoria-info {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .convocatoria-card {
+    margin: 15px 10px;
+  }
+  
+  .convocatoria-info h2 {
+    font-size: 1.1rem;
+  }
+  
+  .convocatoria-info p {
+    font-size: 0.9rem;
+  }
+  
+  .btn-convocatoria {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ================================================== CONSULTORIAS =========================================== */
+
+.fases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.fase {
+  background-color: #f9fbff;
+  border: 1px solid #cfdaf3;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(10, 79, 163, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fase:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(10, 79, 163, 0.15);
+}
+
+.fase h3 {
+  color: #0a4fa3;
+  margin-bottom: 10px;
+}
+
+.fase ul {
+  list-style: disc;
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+.fase p strong {
+  color: #0a4fa3;
+}
+
+
+.consultoria-fases {
+    font-size: 1em;
+    font-weight: 400;
+    font-style: normal;
+    color: #E2E1FE; /* equivalente a rgb(226, 225, 254) */
+    text-decoration: none;
+    font-kerning: none;
+}
+
+/* ================================================== CONTACTOS =========================================== */
+
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+/* Barra de navegación */
+.navbar {
+  background-color: #1c0ee8;
+  padding: 10px 0;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar li {
+  margin: 0 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a.active,
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+/* Sección del formulario */
+.form-section {
+  background: #8d8e93;
+  width: 350px;
+  margin: 40px auto;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(167, 252, 83, 0.2);
+}
+
+.form-section h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+form select,
+form input,
+form button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #d3eb1e;
+  border-radius: 4px;
+}
+
+form button {
+  background-color: #2409d6;
+  color: rgb(187, 240, 31);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+/* ======== BOTÓN FLOTANTE DE WHATSAPP ======== */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #0a4fa3;
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0 4px 10px rgba(237, 238, 239, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 10000;
+  animation: bounce 3s infinite;
+}
+
+.whatsapp-float img {
+  width: 42px;
+  height: 42px;
+  filter: brightness(0) invert(1);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Efecto de rebote */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Tamaño ajustado para móviles */
+@media (max-width: 480px) {
+  .whatsapp-float {
+    bottom: 15px;
+    right: 15px;
+    padding: 10px;
+  }
+
+  .whatsapp-float img {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* ======== FOOTER ======== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #0a4fa3;
+  color: white;
+  font-size: 0.9rem;
+  margin-top: 40px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  bottom: 0;
+  width: 100%;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+footer {
+  margin-top: auto;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0px; /* Espacio entre formulario e imagen */
+  margin-top: 40px;
+}
+
+.form-section {
+  flex: 1;
+  max-width: 400px;
+}
+
+.image-section img {
+  padding-right: 40px;
+  max-width: 900px; /* Ajusta el tamaño de la imagen */
+  height: auto;
+  border-radius: 90px;
+  margin-right: 200; 
+}
+
+/* ================================================== SIMULACRO =========================================== */
+
+body.simulacro {
+  background: #e9ecef;
+}
+
+body.simulacro .quiz-container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 70vh;
+  width: 90vw;
+  max-width: 1100px;
+  margin: 40px auto 0 auto;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  padding: 32px 4vw 40px 4vw;
+  gap: 20px;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+body.simulacro #question-container {
+  width: 100%;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+body.simulacro #submit-btn {
+  margin: 24px auto 0 auto;
+  display: block;
+  background: #0a4fa3;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  max-width: 300px;
+  width: 100%;
+}
+
+body.simulacro #submit-btn:hover {
+  background: #083a7a;
+  transform: scale(1.05);
+}
+
+body.simulacro #results-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+body.simulacro .options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+body.simulacro .options label {
+  display: flex;
+  align-items: flex-start;
+  font-size: 1em;
+  cursor: pointer;
+  padding: 2px 0;
+}
